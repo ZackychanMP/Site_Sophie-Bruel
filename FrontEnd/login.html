@@ -21,18 +21,19 @@
 			<li><a href="#"><img src="./assets/icons/instagram.png" alt="Instagram"></a></li>
 		</ul>
 	</nav>
-	<section id="login">
+	</header>	
+	<main class="login">
 		<h2>Log in</h2>
-		<form>
+		<form id="login-form">
 			<label for="email">Email</label>
-			<input type="email" name="email" id="email">
+			<input type="email" name="email" id="email" required />
 			<label for="password">Mot de passe</label>
-			<input>
-			<input type="submit" value="Se connecter">
+			<input type="password" id="password" name="password" required />
+			<p id="error-message"></p>
+			<input type="submit" value="Se connecter" />
 		</form>
 		<a href="#">Mot de passe oublié</a>
-	</section>
-</header>
+	</main>
 <footer>
 	<nav>
 		<ul>
@@ -40,4 +41,5 @@
 		</ul>
 	</nav>
 </footer>
+<script src="./assets/login.js"></script>
 </body>

@@ -7,17 +7,22 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 	<meta name="description" content="">
 	<link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
+	<div class="edit-banner" id="edit-banner">
+		<i class="fa-regular fa-pen-to-square"></i>
+		<span>Mode édition</span>
+	</div>
 <header>
 	<a href="index.html"><h1>Sophie Bluel <span>Architecte d'intérieur</span></h1></a>
 	<nav>
 		<ul>
 			<li><a href="#portfolio">projets</a></li>
 			<li><a href="#contact">contact</a></li>
-			<li><a href="login.html">login</a></li>
+			<li><a href="login.html" id="login-link">login</a></li>
 			<li><a href="#"><img src="./assets/icons/instagram.png" alt="Instagram"></a></li>
 		</ul>
 	</nav>
@@ -35,7 +40,12 @@
 		</article>
 	</section>
 	<section id="portfolio">
-		<h2>Mes Projets</h2>
+		<div class="portfolio-title">
+			<h2>Mes Projets</h2>
+			<button class="edit-button" id="edit-button">
+				<i class="fa-regular fa-pen-to-square"></i> Modifier
+			</button>
+		</div>
 		<div class="filtres"></div>
 		<div class="gallery"></div>
 	</section>
@@ -60,6 +70,40 @@
 		</ul>
 	</nav>
 </footer>
+	<div class="modal-overlay" id="modal-overlay">
+		<div class="modal">
+
+			<div class="modal-view" id="view-gallery">
+				<button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+				<h3>Gallerie photo</h3>
+				<div class="modal-gallery" id="modal-gallery"></div>
+				<hr />
+				<button class="btn-add" id="go-add">Ajouter une photo</button>
+			</div>
+
+			<div class="modal-view-hidden" id="view-add">
+				<button class="modal-back" id="modal-back"><i class="fa-solid fa-arrow-left"></i></button>
+				<button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+				<h3>Ajout de photo</h3>
+				<form id="add-form">
+					<div class="upload-box">
+						<i class="fa-regular fa-image" id="upload-icon"></i>
+						<img id="preview" hidden alt="Apercu" />
+						<label for="image" class="upload-btn" id="upload-label">+ Ajouter photo</label>
+						<input type="file" id="image" accept="image/png, image/jpeg" hidden />
+						<p id="upload-info">jpg, png : 4mo max</p>
+					</div>
+					<label for="title">Titre</label>
+					<input type="text" id="title" />
+					<label for="category">Catégorie</label>
+					<select id="category"></select>
+					<p id="add-error"></p>
+					<hr />
+					<input type="submit" value="Valider" id="submit-btn" disabled />
+				</form>
+			</div>
+		</div>
+	</div>
 <script src="./assets/script.js"></script>
 </body>
 </html>

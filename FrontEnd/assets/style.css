@@ -93,10 +93,20 @@ nav ul {
 nav li {
 	padding: 0 10px;
 	font-size: 1.2em;
+	text-decoration: none;
+}
+
+a {
+	text-decoration: none;
+}
+
+nav a {
+	color: black;
 }
 
 li:hover {
-	color: #B1663C;
+	font-weight: 700;
+	text-decoration: none;
 }
 #introduction {
 	display: flex;
@@ -135,7 +145,9 @@ li:hover {
 
 .gallery img {
 	width: 100%;
-
+	height: 100%;
+	aspect-ratio: 4/5;
+	object-fit: cover;
 }
 #contact {
 	width: 50%;
@@ -211,3 +223,213 @@ footer nav ul {
 	background-color: #1D6154;
 	color: white;
 }
+
+/****login****/
+
+.login {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	margin: 100px 0;
+}
+
+#login-form {
+	display: flex;
+	flex-direction: column;
+	width: 380px;
+}
+
+#login-form label {
+	font-size: 14px;
+	margin: 20px 0 10px;
+}
+
+#login-form input[type="email"],
+#login-form input[type="password"] {
+	height: 50px;
+	border: none;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+#login-form input[type="submit"] {
+	align-self: center;
+	margin-top: 40px;
+	width: 180px;
+	padding: 10px;
+	color: white;
+	background-color: #1D6154;
+	border: none;
+	border-radius: 60px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+#error-message {
+	color: red;
+	text-align: center;
+	margin-top: 20px;
+}
+
+/* Mode Edition */
+
+.edit-banner,
+.edit-button {
+	display: none;
+}
+
+.edit-mode .edit-banner {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	background-color: black;
+	color: white;
+	padding: 12px 0;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+.edit-mode .edit-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: none;
+	border: none;
+	padding: 0;
+	font-family: "Work Sans", sans-serif;
+	font-size: 14px;
+	color: black;
+	cursor: pointer;
+}
+
+.edit-mode .edit-button:hover {
+	font-weight: 700;
+}
+
+.edit-mode .filtres {
+	display: none;
+}
+
+.portfolio-title {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 30px;
+	margin-bottom: 50px;
+}
+
+#portfolio .portfolio-title h2 {
+	margin: 0;
+}
+
+/* Modale */
+
+.modal-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.3);
+	justify-content: center;
+	align-items: center;
+	z-index: 100;
+}
+.modal-overlay.open { display: flex;}
+
+.modal {
+	position: relative;
+	background: white;
+	width: 630px;
+	max-width: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
+	border-radius: 10px;
+	padding: 40px 60px;
+}
+.hidden {display: none;}
+.modal h3 { text-align: center; font-weight: 400; margin-bottom: 40px;}
+.modal hr { border: none; border-top: 1px solid #b3b3b3; margin: 30px 0;}
+
+.modal-close .modal-back {
+	position: absolute;
+	top: 25px;
+	background: none;
+	border: none;
+	font-size: 28px;
+	cursor: pointer;
+}
+.modal-close { right: 25px;}
+.modal-back {left: 25px;}
+
+/* Gallerie */
+
+.modal-gallery {display: flex; flex-wrap: wrap; gap: 10px;}
+.modal-item { position: relative; width: 78px;}
+.modal-item img { width: 100%; height: 105px; object-fit: cover; display: block;}
+.delete-btn {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	width: 17px;
+	height: 17px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: black;
+	color: white;
+	border: none;
+	border-radius: 2px;
+	font-size: 9px;
+	cursor: pointer;
+}
+
+/* Bouton */
+
+.btn-add, #submit-btn {
+	display: block;
+	margin: 0 auto;
+	background: #1D6154;
+	color: white;
+	border: none;
+	border-radius: 60px;
+	padding: 11px 0;
+	width: 237px;
+	font-weight: 700;
+	cursor: pointer;
+}
+#submit-btn:disabled {background: #a7a7a7; cursor: not-allowed;}
+
+/* Ajout de Photo */
+
+#add-form {display: flex; flex-direction: column;}
+#add-form label { margin: 20px 0 10px; font-size: 14px;}
+#add-form input[type="text"], #add-form select {
+	height: 51px;
+	border: none;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+	padding: 0 15px;
+	background: white;
+}
+
+.upload-box {
+	background: #e8F1F6;
+	height: 169px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.upload-box i {font-size: 50px; color: #b9c5cc;}
+.upload-btn {
+	background: #cbd6dc;
+	color: #306685;
+	border-radius: 50px;
+	padding: 10px 30px;
+	cursor: pointer;
+	font-size: 14px;
+	margin: 0 !important;
+}
+.upload-box p { font-size: 10px; color: #444; margin: 0;}
+#preview {height: 100%;}
+#add-error {color: red; text-align: center; min-height: 18px;}
