@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      steps:
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/upload-pages-artifact@v3
         with:
