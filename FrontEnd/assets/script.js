@@ -167,6 +167,7 @@ const imageInput = document.querySelector("#image");
 const titleInput = document.querySelector("#title");
 const categorySelect = document.querySelector("#category");
 const submitBtn = document.querySelector("#submit-btn");
+const addError1 = document.querySelector("#add-error1")
 const addError = document.querySelector("#add-error");
 const preview = document.querySelector("#preview");
 
@@ -202,11 +203,11 @@ imageInput.addEventListener("change", () => {
     if (!file) return;
 
     if (file.size > 4 * 1024 * 1024) {
-        addError.textContent = "Fichier supérieur à 4 Mo";
+        addError1.textContent = "Fichier supérieur à 4 Mo";
         imageInput.value = "";
         return
     }
-    addError.textContent = "";
+    addError1.textContent = "";
 
     preview.src = URL.createObjectURL(file);
     preview.hidden = false;

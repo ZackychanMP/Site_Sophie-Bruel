@@ -337,19 +337,21 @@ footer nav ul {
 
 .modal {
 	position: relative;
+	box-sizing: border-box;
 	background: white;
 	width: 630px;
 	max-width: 90%;
 	max-height: 90vh;
 	overflow-y: auto;
 	border-radius: 10px;
-	padding: 40px 60px;
+	padding: clamp(20px, 4vh, 40px) 60px;
 }
-.hidden {display: none;}
-.modal h3 { text-align: center; font-weight: 400; margin-bottom: 40px;}
-.modal hr { border: none; border-top: 1px solid #b3b3b3; margin: 30px 0;}
 
-.modal-close .modal-back {
+.hidden {display: none;}
+.modal h3 { text-align: center; font-weight: 400; margin-bottom: clamp(15px, 3vh, 40px);}
+.modal hr { border: none; border-top: 1px solid #b3b3b3; margin: clamp(12px, 2.5vh, 30px) 0;}
+
+.modal-close, .modal-back {
 	position: absolute;
 	top: 25px;
 	background: none;
@@ -362,7 +364,10 @@ footer nav ul {
 
 /* Gallerie */
 
-.modal-gallery {display: flex; flex-wrap: wrap; gap: 10px;}
+.modal-gallery {display: grid; 
+	grid-template-columns: repeat(5, 78px); 
+	gap: 15px 10px; 
+	justify-content: center;}
 .modal-item { position: relative; width: 78px;}
 .modal-item img { width: 100%; height: 105px; object-fit: cover; display: block;}
 .delete-btn {
@@ -401,9 +406,9 @@ footer nav ul {
 /* Ajout de Photo */
 
 #add-form {display: flex; flex-direction: column;}
-#add-form label { margin: 20px 0 10px; font-size: 14px;}
+#add-form label { margin: clamp(8px, 1.5vh, 20px) 0 8px; font-size: 14px;}
 #add-form input[type="text"], #add-form select {
-	height: 51px;
+	height: clamp(38px, 5.5vh, 51px);
 	border: none;
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
 	padding: 0 15px;
@@ -412,7 +417,7 @@ footer nav ul {
 
 .upload-box {
 	background: #e8F1F6;
-	height: 169px;
+	height: clamp(110px, 18vh, 169px);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -433,3 +438,4 @@ footer nav ul {
 .upload-box p { font-size: 10px; color: #444; margin: 0;}
 #preview {height: 100%;}
 #add-error {color: red; text-align: center; min-height: 18px;}
+#add-error1 {color: red; text-align: center; min-height: 18px;}
